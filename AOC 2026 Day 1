@@ -1,0 +1,35 @@
+import data
+
+count_dict = {}
+mosts_multiple = 1
+leasts_multiple = 1
+id_list = data.day_1_data.split('\n')
+
+for id in id_list:
+    count_dict[id] = count_dict.get(id, 0) + 1
+
+
+def extract_most_common_id(count_dict):
+    most_common_id = (max(count_dict, key=count_dict.get))
+    count_dict.pop(most_common_id, None)
+    return int(most_common_id), count_dict
+
+
+for i in range(0, 3):
+    most_common_id, count_dict = extract_most_common_id(count_dict)
+    mosts_multiple = mosts_multiple*most_common_id
+
+print(f' The answer to the first part is {mosts_multiple}')
+
+
+def extract_least_common_id(count_dict):
+    least_common_id = (min(count_dict, key=count_dict.get))
+    count_dict.pop(least_common_id, None)
+    return int(least_common_id), count_dict
+
+
+for i in range(0, 3):
+    least_common_id, count_dict = extract_least_common_id(count_dict)
+    leasts_multiple = leasts_multiple*least_common_id
+
+print(f' The answer to the second part is {leasts_multiple}')
