@@ -1,0 +1,53 @@
+import data
+import numpy as np
+
+forest = data.day_3_data
+rows = [list(row) for row in forest.split('\n')]
+tree_map = np.array(rows)
+num_rows, num_cols = tree_map.shape  # shape is rows x cols
+square_count = 0
+
+for row in range(num_rows):
+    for col in range(num_cols):
+        if tree_map[row, col] == '#':
+            rest_of_row = tree_map[row, col+1:]  # only looking right to avoid double counting.
+            further_tree_cols = np.where(rest_of_row == '#')[0] + (col+1)
+            for new_col in further_tree_cols:
+                # so for tree to right is there a tree equally spaced below it
+                side_length = new_col - col
+                new_row = row + side_length
+                if new_row < num_rows:
+                    if tree_map[new_row, col] == '#':
+                        if tree_map[new_row, new_col] == '#':
+                            square_count += 1
+
+print(f'The number of squares in the forest using the first method is {square_count}')
+
+square_count = 0
+# get the coords of all the trees
+trees = {
+    (r, c)
+    for r, row in enumerate(forest.strip().split('\n'))
+    for c, item in enumerate(row)
+    if item == '#'
+}
+
+# pair up the trees
+for r1, c1 in trees:
+    for r2, c2 in trees:
+        if (r1, c1) == (r2, c2):  # exclude matching the same tree!
+            continue
+
+        diff_in_r = r2 - r1
+        diff_in_c = c2 - c1
+
+        # use the differences to get the other two corners
+        c3 = (r1 - diff_in_c, c1 + diff_in_r)
+        c4 = (r2 - diff_in_c, c2 + diff_in_r)
+
+        if c3 in trees and c4 in trees:  # if they exisit we have a square!
+            square_count += 1
+
+# I count the same square from each corner so divide by 4
+square_count = square_count/4
+print(f'The number of squares in the forest using the second method is {int(square_count)}')
