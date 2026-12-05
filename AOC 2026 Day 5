@@ -1,0 +1,71 @@
+import data
+
+buttons = (data.day_5_data.split(' '))
+
+
+# There are 9 functions so there's only 9^0 + 9^1 + 9^2 + 9^3 = 820 combinations, so can force this,
+# but I am expecting to get caught out in part 2
+
+
+def swop_0_for_9(display):
+    return int(str(display).replace('0', '9'))
+
+
+def octal(display):
+    return int(format(display, 'o'))
+
+
+def swop_1_for_9(display):
+    return int(str(display).replace('1', '9'))
+
+
+def times_6(display):
+    return int(display * 6)
+
+
+def append_7(display):
+    return int(f'{display}7')
+
+
+def bksp(display):
+    if len(str(display)) == 1:
+        return 0
+
+    else:
+        return int(str(display)[:-1])
+
+
+def append_5(display):
+    return int(f'{display}5')
+
+
+def times_9(display):
+    return int(display * 9)
+
+
+def half(display):
+    return int(display // 2)
+
+
+possible_numbers = []
+starting_display = 0
+functions = [swop_0_for_9, octal, swop_1_for_9, times_6, append_7, bksp, append_5, times_9, half]
+
+for function in functions:
+    result = function(starting_display)
+    if result not in possible_numbers:
+        possible_numbers.append(result)
+
+    for function_2 in functions:
+        result_2 = function_2(result)
+        if result_2 not in possible_numbers:
+            possible_numbers.append(result_2)
+
+        for function_3 in functions:
+            result_3 = function_3(result_2)
+            if result_3 not in possible_numbers:
+                possible_numbers.append(result_3)
+
+# Convert the set back to a list
+result_list = list(possible_numbers)
+print(f'The sum of the possible numbers achieved in 3 button presses or less is {sum(result_list)}')
